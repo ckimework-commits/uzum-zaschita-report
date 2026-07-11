@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Защита и безопасность (детские товары) на Uzum — стоит ли заходить · инвест-заметка</title>
+<style>  :root{
+    --paper:#f4f6f5; --surface:#ffffff; --surface-2:#fbfcfb;
+    --ink:#15181c; --muted:#5b646b; --faint:#8b939a; --line:#e3e6e5;
+    --accent:#0f766e; --accent-ink:#0a534d; --accent-soft:#d8ebe7;
+    --good:#15803d; --good-bg:#e5f2e8; --warn:#b45309; --warn-bg:#f7ecd8;
+    --bad:#b91c1c; --bad-bg:#f6e0df;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    --wrap:860px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#0f1214; --surface:#171b1e; --surface-2:#12161a;
+      --ink:#e9edee; --muted:#9aa4ab; --faint:#6b757c; --line:#262c30;
+      --accent:#2dd4bf; --accent-ink:#7ee7d8; --accent-soft:#123a35;
+      --good:#4ade80; --good-bg:#12241a; --warn:#fbbf24; --warn-bg:#2a2110;
+      --bad:#f87171; --bad-bg:#2a1514;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0f1214; --surface:#171b1e; --surface-2:#12161a;
+    --ink:#e9edee; --muted:#9aa4ab; --faint:#6b757c; --line:#262c30;
+    --accent:#2dd4bf; --accent-ink:#7ee7d8; --accent-soft:#123a35;
+    --good:#4ade80; --good-bg:#12241a; --warn:#fbbf24; --warn-bg:#2a2110;
+    --bad:#f87171; --bad-bg:#2a1514;
+  }
+  :root[data-theme="light"]{
+    --paper:#f4f6f5; --surface:#ffffff; --surface-2:#fbfcfb;
+    --ink:#15181c; --muted:#5b646b; --faint:#8b939a; --line:#e3e6e5;
+    --accent:#0f766e; --accent-ink:#0a534d; --accent-soft:#d8ebe7;
+    --good:#15803d; --good-bg:#e5f2e8; --warn:#b45309; --warn-bg:#f7ecd8;
+    --bad:#b91c1c; --bad-bg:#f6e0df;
+  }
+  *{box-sizing:border-box}
+  body{margin:0}
+  .doc{font-family:var(--sans);color:var(--ink);background:var(--paper);
+    line-height:1.6;-webkit-font-smoothing:antialiased;padding:0 20px 96px}
+  .col{max-width:var(--wrap);margin:0 auto}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+  .masthead{border-bottom:2px solid var(--ink);padding:40px 0 18px;margin-bottom:8px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent-ink);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  h1{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.02em;margin:14px 0 8px;text-wrap:balance}
+  .dek{font-size:17px;color:var(--muted);max-width:62ch;margin:0}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:12.5px;color:var(--faint);font-family:var(--mono)}
+
+  h2{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent-ink);margin:0 0 16px;padding-top:8px}
+  section{padding:36px 0;border-bottom:1px solid var(--line)}
+  h3{font-size:20px;font-weight:650;letter-spacing:-.01em;margin:0 0 6px}
+  p{margin:0 0 12px;max-width:66ch}
+  a.src{color:inherit;text-decoration:none;border-bottom:1px dotted var(--accent);
+    white-space:nowrap;transition:background .12s}
+  a.src::after{content:"\2197";font-size:.72em;vertical-align:.35em;color:var(--accent);margin-left:1px}
+  a.src:hover{background:var(--accent-soft)}
+  strong{font-weight:650}
+
+  .verdict{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--warn);
+    border-radius:12px;padding:22px 24px;display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+  .verdict .badge{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--warn);background:var(--warn-bg);padding:5px 11px;border-radius:20px;white-space:nowrap}
+  .verdict-good{border-left-color:var(--good)}
+  .verdict-good .badge{color:var(--good);background:var(--good-bg)}
+  .verdict-warn{border-left-color:var(--warn)}
+  .verdict-warn .badge{color:var(--warn);background:var(--warn-bg)}
+  .verdict-bad{border-left-color:var(--bad)}
+  .verdict-bad .badge{color:var(--bad);background:var(--bad-bg)}
+  .verdict .vtext{flex:1;min-width:260px}
+  .verdict h3{margin:0 0 6px;font-size:19px}
+  .verdict p{margin:0;color:var(--muted);font-size:15px}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:16px 16px 14px}
+  .kpi .lbl{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .kpi .big{font-family:var(--mono);font-size:23px;font-weight:600;letter-spacing:-.01em}
+  .kpi .sub{font-family:var(--mono);font-size:12px;color:var(--faint);margin-top:3px}
+  .kpi .sub.dn{color:var(--bad)}
+  .kpi .sub.up{color:var(--good)}
+
+  .dims{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+  .dim{display:grid;grid-template-columns:14px 210px 1fr;gap:12px;align-items:start;
+    padding:11px 0;border-top:1px solid var(--line)}
+  .dim:first-child{border-top:none}
+  .sdot{width:11px;height:11px;border-radius:50%;margin-top:5px}
+  .sdot.g{background:var(--good)} .sdot.a{background:var(--warn)} .sdot.r{background:var(--bad)}
+  .dim .dname{font-weight:600;font-size:14.5px}
+  .dim .dnote{color:var(--muted);font-size:14px}
+  @media(max-width:620px){.dim{grid-template-columns:14px 1fr}.dim .dnote{grid-column:2}}
+
+  .tw{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+  table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+  th,td{text-align:right;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left;white-space:normal}
+  thead th{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;background:var(--surface-2)}
+  tbody tr:last-child td{border-bottom:none}
+  td.n,th.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  tr.lead td{background:var(--accent-soft)}
+  .rev{font-family:var(--mono);color:var(--accent-ink);font-weight:600}
+
+  .finds{display:flex;flex-direction:column;gap:14px}
+  .find{display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start}
+  .find .fn{font-family:var(--mono);font-size:15px;color:var(--accent);font-weight:600;padding-top:1px}
+  .find .ft{font-weight:650;font-size:15.5px;margin-bottom:2px}
+  .find p{margin:0;color:var(--muted);font-size:14.5px}
+
+  .pl th.n,.pl td.n{min-width:104px}
+  td.pos{color:var(--good);font-weight:600} td.neg{color:var(--bad);font-weight:600}
+  .pct{color:var(--faint);font-size:12px}
+
+  .calc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:6px}
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:640px){.calc-grid{grid-template-columns:1fr}}
+  .inputs{display:flex;flex-direction:column;gap:14px}
+  .field{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+  .field label{font-size:13.5px;color:var(--muted)}
+  .field .unit{font-family:var(--mono);font-size:11px;color:var(--faint)}
+  .field input{font-family:var(--mono);font-size:15px;width:112px;text-align:right;
+    padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink)}
+  .field input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .outs{display:flex;flex-direction:column;gap:12px;justify-content:center;
+    border-left:1px solid var(--line);padding-left:26px}
+  @media(max-width:640px){.outs{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:18px}}
+  .out{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .out .ol{font-size:13.5px;color:var(--muted)}
+  .out .ov{font-family:var(--mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+  .out.hero .ov{font-size:27px}
+  .calc-note{font-size:12.5px;color:var(--faint);margin:16px 0 0;font-family:var(--mono);line-height:1.5}
+
+  .heat td.c{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;text-align:center;color:#0c0f12}
+  .heat td.hg{background:var(--good)} .heat td.ha{background:var(--warn)} .heat td.hr{background:var(--bad)}
+  .heat th{text-align:center} .heat th:first-child,.heat td:first-child{text-align:left;color:var(--ink)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+  .call{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin-top:16px}
+  .call .ct{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  ul{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:14.5px}
+  li{margin-bottom:7px}
+
+  .srclist{display:flex;flex-direction:column;gap:0}
+  .srcrow{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;
+    padding:13px 0;border-top:1px solid var(--line)}
+  .srcrow:first-child{border-top:none}
+  .srcrow .sl{font-size:14.5px}
+  .srcrow .sl small{display:block;color:var(--faint);font-size:12.5px;font-family:var(--mono);margin-top:2px}
+  .srcrow a{font-family:var(--mono);font-size:12.5px;color:var(--accent-ink);text-decoration:none;
+    border:1px solid var(--line);padding:6px 12px;border-radius:20px;white-space:nowrap}
+  .srcrow a:hover{background:var(--accent-soft);border-color:var(--accent)}
+  .foot{padding-top:26px;color:var(--faint);font-size:12.5px;font-family:var(--mono);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="doc"><div class="col">
+<header class="masthead">
+    <div class="kicker"><span class="dot"></span> Uzum · ниша «защита и безопасность» (детская комната) · инвест-заметка</div>
+    <h1>Защита и безопасность для детей — почему это не ниша, а четыре разных микро-рынка</h1>
+    <p class="dek">Разбор группы «защита и безопасность» на Uzum Market: ёмкость, четыре разнородных подсегмента, конкуренты, поисковый спрос и юнит-экономика. Спойлер: как единую нишу заходить не во что — она мелкая и в спаде; единственное узкое окно — барьеры на кроватки. Каждая цифра кликается в источник — отчёт ZoomSelling или карточку на Uzum.</p>
+    <div class="meta"><span>Снимок: 11.07.2026 · период 30 дней</span> <span>Курс: 11 950 сум / $1</span> <span>Данные: ZoomSelling Seller+</span></div>
+  </header>
+<section><div class="verdict verdict-warn">
+    <span class="badge">Вердикт · точечно, и только барьеры</span>
+    <div class="vtext"><h3>Как ниша — нет. Мелко, разнородно и в спаде. Точечно — максимум один SKU в барьерах на кроватки.</h3><p>«Защита и безопасность» — это не одна ниша, а <strong>четыре несвязанных микро-рынка</strong> (барьеры, видеоняни, блокираторы, накладки) на <strong>≈ $24k/мес вместе</strong>, и вся группа <strong>сокращается к лету</strong>. Единственный сегмент с рабочей экономикой — <strong>барьеры на кроватки</strong> (чек ~420K, маржа ~34%, оборот 16–18 дней), но и он мелкий (≈ $9,5k/мес) и падает (−31% к прошлому периоду), а выделенного поискового спроса под «барьер/бортик» почти нет. Итог: не основная ставка. Если заходить — <strong>1 дифференцированный SKU «барьер-комплект»</strong> как дополнение к ассортименту, с расчётом на быстрый оборот, а не на объём.</p></div>
+  </div></section>
+<section><h2>Рынок группы · «защита и безопасность» · 30 дней</h2>
+    <div class="kpis"><div class="kpi"><div class="lbl">Ёмкость группы</div><div class="big">288M</div><div class="sub dn">сум/мес · ≈ $24,1k · спад</div></div><div class="kpi"><div class="lbl">Продажи группы</div><div class="big">3 242</div><div class="sub">штук/мес · 4 подниши</div></div><div class="kpi"><div class="lbl">Якорь «Барьеры»</div><div class="big">113M</div><div class="sub">сум/мес · чек 389K · ≈ $9,5k</div></div><div class="kpi"><div class="lbl">Оборот барьеров</div><div class="big">16</div><div class="sub up">дней (быстрый)</div></div></div>
+    <p style="margin-top:18px">«Защита и безопасность» на Uzum — это <a class="src" href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_0g5cwzsdfd">категория 3-го уровня</a> (детские товары → детская комната → защита и безопасность), которая дробится на <strong>4 ниши уровня-4</strong>: барьеры на кроватки (113,4M), видео/радио-няня (83,8M), блокираторы (74,2M) и накладки на углы/розетки (16,7M). Вместе — <strong>≈ 288M сум/мес (≈ $24,1k)</strong>, 3 242 продажи, 765 карточек. Товары <strong>разнородные</strong> — барьер, электроника-няня, пластиковый замок и накладка живут по разным законам себестоимости и логистики, поэтому «зайти в защиту и безопасность» как в единую нишу нельзя. Все четыре подсегмента <strong>в минусе к прошлому периоду</strong> (−4…−31%).</p>
+    <div class="dims" style="margin-top:22px"><div class="dim"><span class="sdot r"></span><span class="dname">Ёмкость рынка</span><span class="dnote">мелко: группа ≈ $24k/мес, якорь-барьеры ≈ $9,5k; и в спаде</span></div><div class="dim"><span class="sdot a"></span><span class="dname">Порог входа по капиталу</span><span class="dnote">барьеры: landed ~130K, объёмная логистика — влезает малым SKU</span></div><div class="dim"><span class="sdot a"></span><span class="dname">Конкуренция</span><span class="dnote">фрагментировано (топ-4 карточки ~58%), лидер не укоренён (39–68 отзывов), но и спрос тонкий</span></div><div class="dim"><span class="sdot r"></span><span class="dname">Маржа commodity (блокираторы 39K)</span><span class="dnote">низкий чек = капкан фикс-сборов, ~18% при агрессии; race-to-bottom</span></div><div class="dim"><span class="sdot g"></span><span class="dname">Маржа барьер-комплект 420K</span><span class="dnote">34% — здоровая: высокий чек впитывает фиксированные сборы Uzum</span></div><div class="dim"><span class="sdot a"></span><span class="dname">Щель спроса</span><span class="dnote">у лидера барьеров упущено 8,3M (out-of-stock), но абсолютно мало</span></div><div class="dim"><span class="sdot r"></span><span class="dname">Тренд / сезонность</span><span class="dnote">вся группа −4…−31% к прошлому периоду; барьеры просели в лето</span></div></div>
+  </section>
+<section><h2>Динамика группы · март–июль</h2>
+    <h3>Плато весной, спад в лето — ниша не расширяется, а сжимается</h3>
+    <p>Выручка группы (сумма 4 подсегментов) по календарным месяцам — реальные данные <a class="src" href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_0g5cwzsdfd">ZoomSelling → Ниши</a> (помесячные пресеты периода). Группа держалась в коридоре <strong>320–390M сум весной и просела к 288M</strong> в скользящие последние 30 дней. Якорь-барьеры прошёл путь <strong>144M (март) → 147M (июнь) → 113M</strong> (последние 30 дней) — спад ускорился именно в высокий сезон продаж.</p>
+    <div class="tw" style="padding:8px 4px"><svg viewBox="0 0 860 344" width="100%" role="img" style="min-width:600px;display:block" xmlns="http://www.w3.org/2000/svg">
+<title>Помесячная выручка ниши</title>
+<line x1="60" y1="300" x2="820" y2="300" stroke="var(--ink)"/>
+<text x="52" y="304" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">0</text>
+<line x1="60" y1="240" x2="820" y2="240" stroke="var(--line)"/>
+<text x="52" y="244" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">100</text>
+<line x1="60" y1="180" x2="820" y2="180" stroke="var(--line)"/>
+<text x="52" y="184" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">200</text>
+<line x1="60" y1="120" x2="820" y2="120" stroke="var(--line)"/>
+<text x="52" y="124" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">300</text>
+<line x1="60" y1="60" x2="820" y2="60" stroke="var(--line)"/>
+<text x="52" y="64" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">400</text>
+<rect x="91.2" y="67.7" width="89.7" height="232.3" rx="2" fill="var(--accent)"/>
+<text x="136.0" y="61.7" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--accent-ink)">387M</text>
+<text x="136.0" y="40" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">пик окна</text>
+<text x="136.0" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">Март</text>
+<rect x="243.2" y="98.8" width="89.7" height="201.2" rx="2" fill="var(--accent)"/>
+<text x="288.0" y="92.8" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">335M</text>
+<text x="288.0" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Апрель</text>
+<rect x="395.2" y="79.0" width="89.7" height="221.0" rx="2" fill="var(--accent)"/>
+<text x="440.0" y="73.0" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">368M</text>
+<text x="440.0" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Май</text>
+<rect x="547.2" y="106.6" width="89.7" height="193.4" rx="2" fill="var(--accent)"/>
+<text x="592.0" y="100.6" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">322M</text>
+<text x="592.0" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Июнь</text>
+<rect x="699.2" y="127.1" width="89.7" height="172.9" rx="2" fill="var(--accent)" opacity="0.45"/>
+<text x="744.0" y="121.1" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--faint)">288M</text>
+<text x="744.0" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--faint)">Июль*</text>
+<text x="744.0" y="336" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--good)">спад −26% от пика</text>
+</svg></div>
+    <div class="legend" style="margin-top:4px"><span><i style="background:var(--accent)"></i> выручка группы, млн сум/мес (реальные данные)</span></div>
+    <div class="tw"><table class="pl"><thead><tr><th>Месяц</th><th class="n">Выручка</th><th class="n">Продажи, шт</th><th class="n">Δ мес</th></tr></thead><tbody><tr class="lead"><td>Март &#x27;26</td><td class="n">387,2M</td><td class="n">4 185</td><td class="n pos">+12%</td></tr><tr><td>Апрель</td><td class="n">335,4M</td><td class="n">3 737</td><td class="n neg">−13%</td></tr><tr><td>Май</td><td class="n">368,3M</td><td class="n">3 764</td><td class="n pos">+10%</td></tr><tr><td>Июнь</td><td class="n">322,4M</td><td class="n">3 323</td><td class="n neg">−12%</td></tr><tr><td>Июль (30 дн)*</td><td class="n">288,1M</td><td class="n">3 242</td><td class="n neg">−11%</td></tr></tbody></table></div>
+    <p style="margin-top:10px;font-size:12.5px;color:var(--faint)">* Июль — скользящие последние 30 дней (11.06–10.07), не полный календарный месяц. Январь–февраль&#x27;26 и декабрь&#x27;25 в этот прогон не сняты (ограничение интерфейса пресетов). Δ мес — к предыдущему периоду.</p>
+    <div class="call"><div class="ct">Как читать</div><p style="margin:0;color:var(--muted);font-size:14.5px">В отличие от растущих ниш (пижамы +71% г/г), здесь <strong>ни расширения, ни сезонного подъёма к лету</strong> — коридор 320–390M и уверенный спад к 288M. Барьеры на кроватки, самый крупный и быстрый подсегмент, теряют темп в свой высокий сезон. Для новичка это означает: заходить придётся против нисходящего тренда, поэтому — только точечно и с быстрым оборотом капитала (16–18 дней), а не с закупкой «на объём под рост».</p></div>
+  </section>
+<section><h2>Конкуренты · кто и на чём</h2>
+    <p>Единого капитана у барьеров нет: рынок <strong>фрагментирован</strong>, но верх собран несколькими карточками. Лидер по выручке — <strong>«Защитный барьер, ограничитель, бортик, сетка»</strong> (429K) с <strong>39 отзывами и 200+ заказами</strong>: моат слабый, отзывов у топов всего 17–68, тысячником не пахнет — место в первой пятёрке достижимо. Формат-победитель везде один: <strong>барьер + сетка + мягкие бортики, 160–200 см, одна сторона, детский принт</strong>.</p>
+    <div class="tw"><table><thead><tr><th>Товар (карточка)</th><th class="n">Цена, сум</th><th class="n">Отзывы</th><th class="n">Выручка/мес</th></tr></thead><tbody><tr class="lead"><td><a class="src" href="https://uzum.uz/ru/product/zaschitnyj-barer-ogranichitel-slonovaya-kost---258-2164177?skuId=7756264">Барьер/ограничитель/бортик, сетка — комплект 429K</a></td><td class="n">429 000</td><td class="n">39</td><td class="n rev">19,4M</td></tr><tr><td>Детский барьер / манеж-ограждение, 280K</td><td class="n">280 000</td><td class="n">29</td><td class="n">18,6M</td></tr><tr><td>Барьер-ограничитель 200 см, одна сторона</td><td class="n">420 000</td><td class="n">68</td><td class="n">15,8M</td></tr><tr><td>Бортик 180×60, съёмный</td><td class="n">399 000</td><td class="n">17</td><td class="n">11,6M</td></tr><tr><td>Ограничители барьер 180 см (на бусте)</td><td class="n">391 050</td><td class="n">28</td><td class="n">5,8M</td></tr><tr><td>Плоские мягкие бортики 120×30</td><td class="n">115 430</td><td class="n">24</td><td class="n">5,5M</td></tr><tr><td>Барьер-ограничитель 150 см</td><td class="n">370 000</td><td class="n">11</td><td class="n">4,2M</td></tr></tbody></table></div>
+    <p style="margin-top:14px;font-size:13px;color:var(--faint)">Полный листинг — <a class="src" href="https://uzum.uz/ru/search?query=%D0%B1%D0%B0%D1%80%D1%8C%D0%B5%D1%80%20%D0%BD%D0%B0%20%D0%BA%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D0%BA%D1%83">витрина «барьер на кроватку» на Uzum</a> (208 товаров в категории). Данные по выручке/продажам — overlay плагина ZoomSelling за 30 дней. Топ-4 карточки берут ≈ 58% ниши, но каждая мелкая (29–60 продаж/мес). В выдачу подмешаны москитные сетки (871 отзыв — это НЕ барьер) и кроватки-трансформеры 1,2–1,4M — их из расчёта ниши исключаем.</p>
+  </section>
+<section><h2>Топ-карточки · моментум лидера</h2>
+    <h3>Лидер не растёт, а держится ровно — и это в его высокий сезон</h3>
+    <p>Продажи карточки-лидера барьеров по 30-дневным окнам — данные <a class="src" href="https://uzum.uz/ru/product/zaschitnyj-barer-ogranichitel-slonovaya-kost---258-2164177?skuId=7756264">плагина ZoomSelling на карточке, prod_id 2164177</a>. За 60 дней — 100 продаж и 39,3M выручки (3 цвета SKU); из них последние 30 дней — 49 шт против ~51 в предыдущие. То есть лидер <strong>стоит на месте / слегка вниз</strong> — не ускоряется, как это было бы в живой растущей нише.</p>
+    <div class="tw" style="padding:8px 4px"><svg viewBox="0 0 860 300" width="100%" role="img" style="min-width:520px;display:block" xmlns="http://www.w3.org/2000/svg">
+<title>Моментум карточки-лидера по 30-дневным окнам</title>
+<line x1="60" y1="235" x2="820" y2="235" stroke="var(--ink)"/>
+<text x="52" y="239" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">0</text>
+<line x1="60" y1="142" x2="820" y2="142" stroke="var(--line)"/>
+<text x="52" y="146" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">30</text>
+<line x1="60" y1="50" x2="820" y2="50" stroke="var(--line)"/>
+<text x="52" y="54" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">60</text>
+<rect x="200" y="77.8" width="180" height="157.2" rx="2" fill="var(--accent)" opacity="0.5"/>
+<rect x="500" y="83.9" width="180" height="151.1" rx="2" fill="var(--accent)"/>
+<text x="290" y="69.8" text-anchor="middle" font-size="13" font-family="var(--mono)" fill="var(--muted)">51</text>
+<text x="590" y="75.9" text-anchor="middle" font-size="13.5" font-family="var(--mono)" fill="var(--accent-ink)">49</text>
+<text x="590" y="59.9" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--good)">−4%</text>
+<text x="290" y="255" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">предыдущие 30 дн</text>
+<text x="590" y="255" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--ink)">последние 30 дн</text>
+<text x="440" y="285" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--faint)">продажи карточки-лидера, шт · всего за 60 дн — 100 шт / 39,3M сум</text>
+</svg></div>
+    <p style="margin-top:6px">Текущее положение крупнейших карточек барьеров (продажи за 30 дней, данные плагина на <a class="src" href="https://uzum.uz/ru/search?query=%D0%B1%D0%B0%D1%80%D1%8C%D0%B5%D1%80%20%D0%BD%D0%B0%20%D0%BA%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D0%BA%D1%83">витрине Uzum</a>):</p>
+    <div class="tw"><table class="pl"><thead><tr><th>Карточка</th><th class="n">Продаж/мес</th><th class="n">Выручка/мес</th><th>Тренд</th></tr></thead><tbody><tr class="lead"><td>Барьер-комплект 429K (лидер)</td><td class="n">49</td><td class="n">19,4M</td><td class="neg">−4% · плато</td></tr><tr><td>Детский барьер/манеж 280K</td><td class="n">60</td><td class="n">18,6M</td><td class="">объёмный</td></tr><tr><td>Барьер 200 см 420K</td><td class="n">40</td><td class="n">15,8M</td><td class="">ровно</td></tr><tr><td>Бортик 180×60 399K</td><td class="n">29</td><td class="n">11,6M</td><td class="">хвост</td></tr></tbody></table></div>
+    <div class="call"><div class="ct">Что это меняет в решении</div><p style="margin:0;color:var(--muted);font-size:14.5px">Лидер не укоренён монолитом (39 отзывов, 200+ заказов) — в лоб пробиваемо. Но и не разгоняется: продажи ровные, а по SKU «Белый» упущено 8,3M на out-of-stock — маленькая щель для того, кто держит наличие. Позитив только один: <strong>оборот SKU 15–33 дня</strong> — капитал крутится быстро. Реалистичная цель — <strong>войти в первую пятёрку одним сильным барьер-комплектом</strong> (детский принт + сетка + бортики), а не «завоевать нишу»: завоёвывать в ней особо нечего.</p></div>
+  </section>
+<section><h2>Распределение объёма · продавцы и цены</h2>
+    <h3>Объём — в дешёвых блокираторах, деньги — в барьерах и нянях: единого рынка нет</h3>
+    <p>Как делится группа по 4 подсегментам (последние 30 дней, данные <a class="src" href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_0g5cwzsdfd">ZoomSelling → Ниши</a>). Это и есть главный вывод: <strong>деньги и штуки не совпадают</strong> — блокираторы дают почти ⅔ штук, но лишь четверть денег; барьеры и няни — наоборот.</p>
+    <h3 style="font-size:16px;margin-top:22px">Топ-продавцы против остальных</h3>
+    <div class="tw" style="padding:8px 4px"><svg viewBox="0 0 860 122" width="100%" role="img" style="min-width:600px;display:block" xmlns="http://www.w3.org/2000/svg">
+<title>Доля топ-продавцов в нише</title>
+<rect x="40.0" y="45" width="307.3" height="46" fill="var(--accent)" opacity="1.0"/>
+<text x="193.7" y="37" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--accent-ink)">39,4%</text>
+<text x="193.7" y="108" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted)">Барьеры</text>
+<rect x="347.3" y="45" width="227.0" height="46" fill="var(--accent)" opacity="0.62"/>
+<text x="460.8" y="37" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">29,1%</text>
+<text x="460.8" y="108" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--faint)">Няня</text>
+<rect x="574.3" y="45" width="201.2" height="46" fill="var(--accent)" opacity="0.38"/>
+<text x="674.9" y="37" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">25,8%</text>
+<text x="674.9" y="108" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--faint)">Блокираторы</text>
+<rect x="775.5" y="45" width="45.2" height="46" fill="var(--muted)" opacity="0.25" stroke="var(--line)"/>
+<text x="798.2" y="72" text-anchor="middle" font-size="12.5" font-family="var(--mono)" fill="var(--muted)">Накладки на углы/розетки · 5,8%</text>
+</svg></div>
+    <div class="tw"><table class="pl"><thead><tr><th>Продавец (юрлицо)</th><th class="n">Выручка</th><th class="n">Доля ниши</th><th class="n">Продажи</th></tr></thead><tbody><tr class="lead"><td>Барьеры на кроватки (чек 389K)</td><td class="n">113,4M</td><td class="n">39,4%</td><td class="n">361</td></tr><tr><td>Радио/видео няня (чек 879K, электроника)</td><td class="n">83,8M</td><td class="n">29,1%</td><td class="n">228</td></tr><tr><td>Блокираторы (чек 38,9K, commodity)</td><td class="n">74,2M</td><td class="n">25,8%</td><td class="n">2 049</td></tr><tr><td>Накладки на углы/розетки (чек 40,6K)</td><td class="n">16,7M</td><td class="n">5,8%</td><td class="n">604</td></tr></tbody></table></div>
+    <h3 style="font-size:16px;margin-top:28px">Товары по ценовым сегментам</h3>
+    <div class="tw" style="padding:8px 4px"><svg viewBox="0 0 860 342" width="100%" role="img" style="min-width:600px;display:block" xmlns="http://www.w3.org/2000/svg">
+<title>Распределение выручки и штук по ценовым сегментам</title>
+<line x1="60" y1="300" x2="820" y2="300" stroke="var(--ink)"/>
+<text x="52" y="304" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">0%</text>
+<line x1="60" y1="235" x2="820" y2="235" stroke="var(--line)"/>
+<text x="52" y="239" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">20%</text>
+<line x1="60" y1="170" x2="820" y2="170" stroke="var(--line)"/>
+<text x="52" y="174" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">40%</text>
+<line x1="60" y1="105" x2="820" y2="105" stroke="var(--line)"/>
+<text x="52" y="109" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">60%</text>
+<line x1="60" y1="40" x2="820" y2="40" stroke="var(--line)"/>
+<text x="52" y="44" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">80%</text>
+<rect x="94" y="171.9" width="38" height="128.1" fill="var(--accent)"/>
+<rect x="140" y="263.9" width="38" height="36.1" fill="#d4537e"/>
+<text x="113" y="165.9" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">39%</text>
+<text x="159" y="257.9" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">11%</text>
+<text x="113" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">Барьеры</text>
+<rect x="284" y="205.4" width="38" height="94.6" fill="var(--accent)"/>
+<rect x="330" y="277.2" width="38" height="22.8" fill="#d4537e"/>
+<text x="303" y="199.4" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">29%</text>
+<text x="349" y="271.2" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">7%</text>
+<text x="303" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">Няня</text>
+<rect x="474" y="216.1" width="38" height="83.9" fill="var(--accent)"/>
+<rect x="520" y="94.6" width="38" height="205.4" fill="#d4537e"/>
+<text x="493" y="210.1" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">26%</text>
+<text x="539" y="88.6" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">63%</text>
+<text x="493" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">Блокираторы</text>
+<rect x="664" y="281.1" width="38" height="18.8" fill="var(--accent)"/>
+<rect x="710" y="239.6" width="38" height="60.5" fill="#d4537e"/>
+<text x="683" y="275.1" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">6%</text>
+<text x="729" y="233.6" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">19%</text>
+<text x="683" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">Накладки</text>
+</svg></div>
+    <div class="legend" style="margin-top:4px"><span><i style="background:var(--accent)"></i> доля выручки</span><span><i style="background:#d4537e"></i> доля штук</span><span>сегменты в сум</span></div>
+    <div class="tw"><table class="pl"><thead><tr><th>Ценовой сегмент</th><th class="n">Выручка</th><th class="n">% выручки</th><th class="n">Продажи</th><th class="n">% штук</th></tr></thead><tbody><tr class="lead"><td>Барьеры на кроватки</td><td class="n">113,4M</td><td class="n">39,4%</td><td class="n">361</td><td class="n">11,1%</td></tr><tr><td>Радио/видео няня</td><td class="n">83,8M</td><td class="n">29,1%</td><td class="n">228</td><td class="n">7,0%</td></tr><tr><td>Блокираторы</td><td class="n">74,2M</td><td class="n">25,8%</td><td class="n">2 049</td><td class="n">63,2%</td></tr><tr><td>Накладки на углы/розетки</td><td class="n">16,7M</td><td class="n">5,8%</td><td class="n">604</td><td class="n">18,6%</td></tr></tbody></table></div>
+    <div class="call"><div class="ct">Что это меняет в решении</div><p style="margin:0;color:var(--muted);font-size:14.5px"><strong>Структура убивает идею «зайти в защиту и безопасность» целиком:</strong> блокираторы — 63% штук, но дают 26% денег при чеке 39K (капкан фикс-сборов ~18% маржи); барьеры — 11% штук, но 39% денег при чеке 389K (маржа 34%); няни — премиум-электроника (чек 879K), но это импорт-игра с медленным оборотом (62 дня); накладки — микро ($1,4k/мес). Каждый подсегмент требует своей стратегии, поставщика и логистики. <strong>Единственный, где новичок с одним SKU получает и приемлемый чек, и быстрый оборот — барьеры.</strong></p></div>
+  </section>
+<section><h2>Пять находок для решения</h2><div class="finds"><div class="find"><div class="fn">01</div><div><div class="ft">«Защита и безопасность» — не ниша, а четыре разных рынка</div><p>Барьер (текстиль+каркас), видеоняня (электроника), блокиратор (пластик-мелочь), накладка (пластик-мелочь) — <a class="src" href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_0g5cwzsdfd">разные подниши уровня-4</a> с разной себестоимостью, логистикой и покупателем. Заходить в них надо по отдельности; общий ярлык «безопасность» вводит в заблуждение.</p></div></div><div class="find"><div class="fn">02</div><div><div class="ft">Вся группа мелкая и в спаде</div><p>≈ $24k/мес на четверых, каждый подсегмент −4…−31% к прошлому периоду, а самый живой (барьеры) теряет темп в высокий сезон. Это <strong>сжимающийся</strong> рынок — вход против тренда, поэтому только точечно и с быстрым оборотом.</p></div></div><div class="find"><div class="fn">03</div><div><div class="ft">Барьеры — единственное рабочее окно</div><p>Чек 389K впитывает фиксированные сборы Uzum (маржа ~34% на комплекте 420K), оборот 16–18 дней, лидер не укоренён (39–68 отзывов у топов). Реалистично войти в топ-5 одним дифференцированным комплектом (принт + сетка + бортики). Но абсолютный размер мал (≈ $9,5k/мес) — это дополнение к ассортименту, не бизнес.</p></div></div><div class="find"><div class="fn">04</div><div><div class="ft">Дешёвые сегменты — маржинальный капкан</div><p>Блокираторы (39K) и накладки (41K) дают вместе 82% штук группы, но чек ниже порога рентабельности: при фиксированных сборах Uzum ~38% цены низкочековый товар оставляет ~7–18% маржи и упирается в ценовую войну (2 049 продаж на 165 продавцов). Объём есть, денег в нём нет.</p></div></div><div class="find"><div class="fn">05</div><div><div class="ft">Выделенного поискового спроса под барьеры почти нет</div><p>Топ-ключ карточки-лидера — <strong>setka</strong> (охват 4 057, позиция 82); собственный нишевый «бортики для кроватки» — лишь 1 106 охвата. Трафик тянется generic-запросами про кроватку/люльку (bolalar krovati, lulka, детская кроватка), где карточка висит на позициях 42–82. Большой открытой SEO-полосы, как в пижамах, здесь нет — раскачивать придётся рекламой.</p></div></div></div></section>
+<section><h2>Юнит-экономика · на 1 единицу</h2>
+    <h3>Барьер-комплект 420K против «Бюджетный барьер 250K»</h3>
+    <p>Слева — рекомендуемый вариант (дифференцированный <strong>барьер-комплект</strong>: рейл + сетка + бортики, детский принт, ASP 420 000 = центр продаж победителей, себестоимость landed 130 000 при импорте ≈ ×3,2). Справа — бюджетный барьер (250 000). Обе при целевом ДРР 15%. Логистика выше средней — товар объёмный; резерв возврата ~7% (крупногабарит).</p>
+    <div class="tw"><table class="pl"><thead><tr><th>Статья</th><th class="n">Барьер-комплект 420K</th><th class="n">Бюджетный барьер 250K</th></tr></thead><tbody><tr><td>Цена продажи (ASP)</td><td class="n">420 000</td><td class="n">250 000</td></tr><tr><td>Себестоимость landed</td><td class="n">-130 000</td><td class="n">-90 000</td></tr><tr><td>Комиссия Uzum</td><td class="n">-63 000</td><td class="n">-37 500</td></tr><tr><td>Логистика Uzum</td><td class="n">-12 000</td><td class="n">-12 000</td></tr><tr><td>Упаковка + хранение</td><td class="n">-2 200</td><td class="n">-2 200</td></tr><tr><td>Вывод + резерв возврата</td><td class="n">-5 250</td><td class="n">-3 550</td></tr><tr><td>Реклама (ДРР)</td><td class="n">-63 000</td><td class="n">-37 500</td></tr><tr><td><strong>Чистая прибыль / ед.</strong></td><td class="n pos">144 550 <span class="pct">34,4%</span></td><td class="n pos">67 250 <span class="pct">26,9%</span></td></tr><tr><td>ROI на закупку</td><td class="n pos">111,2%</td><td class="n">74,7%</td></tr><tr><td>Порог безубыт. ДРР</td><td class="n">49,4%</td><td class="n">41,9%</td></tr></tbody></table></div>
+    <p style="margin-top:14px">Экономика барьеров <strong>сама по себе здоровая</strong> — высокий чек впитывает фиксированные сборы Uzum, и оба варианта дают положительную маржу с запасом по ДРР. Проблема не в юнит-экономике, а в <strong>ёмкости и тренде</strong>: рынок мал и сжимается, поэтому даже прибыльный SKU не масштабируется. Отсюда рамка: 1 SKU на быстрый оборот, а не закупка «на объём».</p>
+    <h3 style="margin-top:30px">Калькулятор — покрутите допущения</h3>
+    <div class="calc"><div class="calc-grid">
+      <div class="inputs">
+        <div class="field"><label for="asp">Цена продажи (ASP)</label><div><input id="asp" class="num" type="number" value="420000"><span class="unit"> сум</span></div></div>
+        <div class="field"><label for="land">Себестоимость landed</label><div><input id="land" class="num" type="number" value="130000"><span class="unit"> сум</span></div></div>
+        <div class="field"><label for="comm">Комиссия Uzum</label><div><input id="comm" class="num" type="number" value="15"><span class="unit"> %</span></div></div>
+        <div class="field"><label for="logi">Логистика Uzum</label><div><input id="logi" class="num" type="number" value="12000"><span class="unit"> сум</span></div></div>
+        <div class="field"><label for="drr">ДРР (реклама)</label><div><input id="drr" class="num" type="number" value="15"><span class="unit"> %</span></div></div>
+      </div>
+      <div class="outs">
+        <div class="out hero"><span class="ol">Чистая прибыль / ед.</span><span class="ov" id="o_net">—</span></div>
+        <div class="out"><span class="ol">Чистая маржа</span><span class="ov" id="o_mar">—</span></div>
+        <div class="out"><span class="ol">ROI на закупку</span><span class="ov" id="o_roi">—</span></div>
+        <div class="out"><span class="ol">Порог безубыт. ДРР</span><span class="ov" id="o_be">—</span></div>
+      </div>
+    </div>
+    <p class="calc-note">Фиксировано: упаковка 1 500 + хранение 700 + вывод 1% от ASP + резерв возврата 7% × 15 000 сум. Прибыль в $ — по курсу 11 950. Зелёный ≥ 20% маржи · жёлтый 10–20% · красный &lt; 10%.</p>
+    </div>
+    <h3 style="margin-top:30px">Чувствительность маржи · ASP 420 000</h3>
+    <p>Ключевая неопределённость — себестоимость landed (импорт Китай vs локальный пошив) и ДРР. Ячейки — чистая маржа при разных комбинациях для комплекта ASP 420K.</p>
+    <div class="tw"><table class="heat"><thead><tr><th>landed ↓ / ДРР →</th><th class="n">10%</th><th class="n">15%</th><th class="n">20%</th><th class="n">25%</th></tr></thead><tbody><tr><td>100 000</td><td class="c hg">46,6</td><td class="c hg">41,6</td><td class="c hg">36,6</td><td class="c hg">31,6</td></tr><tr><td>130 000 <span class="pct">база</span></td><td class="c hg">39,4</td><td class="c hg">34,4</td><td class="c hg">29,4</td><td class="c hg">24,4</td></tr><tr><td>160 000</td><td class="c hg">32,3</td><td class="c hg">27,3</td><td class="c hg">22,3</td><td class="c ha">17,3</td></tr><tr><td>190 000</td><td class="c hg">25,1</td><td class="c hg">20,1</td><td class="c ha">15,1</td><td class="c ha">10,1</td></tr></tbody></table></div>
+    <div class="legend"><span><i style="background:var(--good)"></i> ≥ 20% — здоровая</span><span><i style="background:var(--warn)"></i> 10–20% — терпимо</span><span><i style="background:var(--bad)"></i> &lt; 10% — не заходить</span></div>
+    <p style="margin-top:14px;font-size:13px;color:var(--faint)">Вывод: маржа держится зелёной в широкой зоне (landed ≤ 160K и ДРР ≤ 20%) — высокий чек прощает и дорогую закупку, и дорогую рекламу. Юнит-экономика барьеров — не ограничение. Ограничение — размер и спад рынка, а не эта таблица.</p>
+  </section>
+<section><h2>Тест одного SKU · как это выглядит в деньгах</h2>
+    <div class="tw"><table class="pl"><thead><tr><th>Параметр</th><th class="n">Значение</th></tr></thead><tbody><tr><td>Первая партия</td><td class="n">100 ед.</td></tr><tr><td>Закупка (landed 130 000)</td><td class="n">13,00M сум · ≈ $1 088</td></tr><tr><td>Прибыль с единицы (ДРР 15%)</td><td class="n pos">144 550 сум</td></tr><tr><td>Скорость продаж (допущение)</td><td class="n">≈ 40 ед. / мес</td></tr><tr><td>Окупаемость партии</td><td class="n">≈ 47 ед.</td></tr><tr><td>Прибыль за цикл</td><td class="n pos">14,46M сум · ≈ $1 210</td></tr></tbody></table></div>
+    <div class="call"><div class="ct">Как ложится в бюджет</div><p style="margin:0;color:var(--muted);font-size:14.5px">Один такой SKU занимает ≈ $1 090 оборотного капитала (100 ед × landed 130K). При продаже ~40 шт/мес партия оборачивается за ~2,5 месяца — быстро. Но <strong>это потолок</strong>: ниша барьеров мелкая ($9,5k/мес) и падает, поэтому масштабировать до 3–4 SKU здесь не во что. Рекомендация: <strong>максимум 1 барьер-комплект</strong> как дополнение к более крупной нише (например, к хранению игрушек), а не самостоятельная ставка.</p></div>
+  </section>
+<section><h2>Что дальше</h2><ul><li>Принять решение по группе: <strong>как единую нишу — не заходить</strong> (мелко, разнородно, спад). Рассматривать только отдельные подсегменты.</li><li>Если брать барьеры — собрать <strong>1 дифференцированный комплект</strong> (детский принт «зверушки» + сетка + мягкие бортики, 160–200 см, одна сторона) в формате победителей витрины.</li><li>Держать <strong>наличие по всем цветам-SKU</strong>: у лидера упущено 8,3M на out-of-stock — это и есть щель для входа.</li><li>Не трогать блокираторы/накладки (капкан низкого чека) и няни (импорт-электроника, медленный оборот, чужая игра).</li><li>Рассматривать барьеры как <strong>дополнение к более ёмкой нише</strong> (напр. «хранение игрушек» — растёт), а не как отдельный бизнес.</li></ul></section>
+<section><h2>Источники · провалиться в аналитику</h2>
+    <div class="srclist"><div class="srcrow"><div class="sl">Метрики группы и подсегментов (ёмкость, оборот, помесячно)<small>ZoomSelling → Ниши · фильтр: 4 ниши «защиты и безопасности»</small></div><a href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_0g5cwzsdfd">открыть ↗</a></div><div class="srcrow"><div class="sl">Витрина «барьер на кроватку» + overlay плагина<small>Uzum Market · 208 товаров в категории «Барьеры на кроватки»</small></div><a href="https://uzum.uz/ru/search?query=%D0%B1%D0%B0%D1%80%D1%8C%D0%B5%D1%80%20%D0%BD%D0%B0%20%D0%BA%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D0%BA%D1%83">открыть ↗</a></div><div class="srcrow"><div class="sl">Карточка-лидер: моментум, SKU, упущенная выручка, ключи<small>Uzum · Барьер-комплект 429K · prod_id 2164177</small></div><a href="https://uzum.uz/ru/product/zaschitnyj-barer-ogranichitel-slonovaya-kost---258-2164177?skuId=7756264">открыть ↗</a></div><div class="srcrow"><div class="sl">Ценовая сегментация (для сверки подсегментов)<small>ZoomSelling → Ценовая сегментация · Детские товары</small></div><a href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_g4o1a65bfd">открыть ↗</a></div></div>
+    <p class="foot">Ссылки ZoomSelling открываются под вашим Google-аккаунтом (доступ Seller+). Изоляция ниш — через контрол «поиск ниш» (детские товары → детская комната → защита и безопасность → 4 подсегмента). Доли подсегментов и помесячная динамика — реальные данные (сумма 4 ниш). Выручка/продажи по карточкам — overlay плагина ZoomSelling за 30 дней. Допущения юнит-экономики: комиссия и тариф логистики Uzum — ориентировочные (полосы 12–18% и 8 000–14 000 сум), уточняются в кабинете селлера; себестоимость landed принята для канала «Китай, наценка ≈ ×3,2» и требует проверки; резерв возврата ~7% — оценка. Январь–февраль'26 и декабрь'25 в помесячной динамике не сняты (ограничение пресетов интерфейса), YoY-цифры нет. Снимок данных: 11.07.2026, период 30 дней (динамика — 5 месяцев).</p>
+  </section>
+<section style="border-bottom:none;padding-bottom:8px"><h2>Сборка · модель · статус</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:22px">
+      <div class="call" style="margin-top:0"><div class="ct">Собрано агентной системой</div><p style="margin:0;font-family:var(--mono);font-size:14px;color:var(--ink)">Constantin_Project4_Uzum_AgenticV1.1</p></div>
+      <div class="call" style="margin-top:0"><div class="ct">Модель</div><p style="margin:0;font-family:var(--mono);font-size:14px;color:var(--ink)">Opus 4.8</p></div>
+    </div>
+    <div class="ct" style="margin-bottom:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Открытые вопросы — на утверждение</div>
+    <div style="display:flex;flex-direction:column;gap:11px"><div style="display:flex;align-items:center;gap:12px"><span style="width:17px;height:17px;border:1.5px solid var(--faint);border-radius:4px;flex:0 0 auto"></span><span style="font-size:15px;color:var(--ink)">Утвердить рамку: группа целиком — не заходить; рассматривать только барьеры точечно</span></div><div style="display:flex;align-items:center;gap:12px"><span style="width:17px;height:17px;border:1.5px solid var(--faint);border-radius:4px;flex:0 0 auto"></span><span style="font-size:15px;color:var(--ink)">Утвердить фин-модель барьеров (landed / комиссия / логистика / возврат)</span></div><div style="display:flex;align-items:center;gap:12px"><span style="width:17px;height:17px;border:1.5px solid var(--faint);border-radius:4px;flex:0 0 auto"></span><span style="font-size:15px;color:var(--ink)">Выбрать канал закупки барьеров: импорт Китай vs локальный пошив</span></div><div style="display:flex;align-items:center;gap:12px"><span style="width:17px;height:17px;border:1.5px solid var(--faint);border-radius:4px;flex:0 0 auto"></span><span style="font-size:15px;color:var(--ink)">Решить, брать ли барьеры как дополнение к нише «хранение игрушек»</span></div></div>
+  </section>
+</div></div>
+<script>
+(function(){
+  var ids=["asp","land","comm","logi","drr"];
+  function fmt(n){return Math.round(n).toLocaleString("ru-RU").replace(/,/g," ");}
+  function col(el,m){el.style.color = m>=20?"var(--good)":m>=10?"var(--warn)":"var(--bad)";}
+  function calc(){
+    var ASP=+document.getElementById("asp").value||0;
+    var L=+document.getElementById("land").value||0;
+    var comm=(+document.getElementById("comm").value||0)/100;
+    var logi=+document.getElementById("logi").value||0;
+    var drr=(+document.getElementById("drr").value||0)/100;
+    var pack=1500, stor=700, wd=ASP*0.01, ret=0.07*15000;
+    var costsNoAds = L + ASP*comm + logi + pack + stor + wd + ret;
+    var beforeAds = ASP - costsNoAds;
+    var net = beforeAds - ASP*drr;
+    var margin = ASP>0 ? net/ASP*100 : 0;
+    var roi = L>0 ? net/L*100 : 0;
+    var beDrr = ASP>0 ? beforeAds/ASP*100 : 0;
+    var usd = net/11950;
+    var netEl=document.getElementById("o_net"), marEl=document.getElementById("o_mar");
+    netEl.textContent = fmt(net)+" сум  ($"+usd.toFixed(2)+")";
+    marEl.textContent = margin.toFixed(1)+"%";
+    document.getElementById("o_roi").textContent = roi.toFixed(1)+"%";
+    document.getElementById("o_be").textContent = beDrr.toFixed(1)+"%";
+    col(netEl,margin); col(marEl,margin);
+  }
+  ids.forEach(function(id){var e=document.getElementById(id); if(e){e.addEventListener("input",calc);}});
+  calc();
+})();
+</script>
+</body></html>
